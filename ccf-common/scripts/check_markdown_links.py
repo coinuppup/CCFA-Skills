@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import unquote
@@ -59,7 +61,19 @@ def markdown_candidates(root: Path):
             yield path
 
 
-def check_links(root: Path) -> tuple[int, list[str]]:
+def sparse_pdf_target(root: Path, candidate: Path) -> bool:
+    """Opt-in recognition of tracked optional PDFs omitted by sparse checkout."""
+    if candidate.suffix.lower() != ".pdf":
+        return False
+    relative = candidate.relative_to(root).as_posix()
+    result = subprocess.run(
+        ["git", "-C", str(root), "ls-files", "-v", "--error-unmatch", "--", relative],
+        capture_output=True, check=False, timeout=15,
+    )
+    return result.returncode == 0 and result.stdout.startswith(b"S ")
+
+
+def check_links(root: Path, allow_sparse: bool = False) -> tuple[int, list[str]]:
     root = root.resolve()
     errors: list[str] = []
     checked = 0
@@ -83,7 +97,7 @@ def check_links(root: Path) -> tuple[int, list[str]]:
             except ValueError:
                 errors.append(f"{path.relative_to(root)}: link escapes repo: {target}")
                 continue
-            if not candidate.exists():
+            if not candidate.exists() and not (allow_sparse and sparse_pdf_target(root, candidate)):
                 errors.append(f"{path.relative_to(root)}: missing link target: {target}")
     return checked, errors
 
@@ -93,7 +107,10 @@ def main() -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="strict")
-    checked, errors = check_links(ROOT)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--allow-sparse", action="store_true", help="Accept Git-tracked optional PDF targets excluded by sparse checkout; does not prove local PDF availability")
+    args = parser.parse_args()
+    checked, errors = check_links(ROOT, allow_sparse=args.allow_sparse)
     print(f"Checked local Markdown links: {checked}")
     if errors:
         for error in errors:

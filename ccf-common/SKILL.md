@@ -20,6 +20,10 @@ Resolve the requested result, scope/permissions, integrating owner, and reusable
 
 Use one integrating owner and only the contributions needed to resolve material gaps. Preserve required outcomes and prerequisites while leaving implementation choices flexible unless the user, correctness or an existing source fixes them. Reuse valid evidence and compact context rather than repeating intake, full reports, skill text or model calls. Do not skip groundwork to save tokens. Verify affected results; specialists retain their deliverables.
 
+## Domain Profiles
+
+For mechanical/additive-manufacturing degree-thesis work, an explicit `am-thesis-adapter` request, or a project selecting `am-thesis`, apply [am-thesis.md](references/domain-profiles/am-thesis.md). It supplies thesis organization, engineering evidence, Zotero/note links and outline versioning, replacing only incompatible CCF-specific defaults and source-selection preferences for that task. Keep the shared preflight, evidence standards and user scope. Ordinary CCF tasks retain their existing behavior.
+
 ## Preferences And Continuity
 
 Resolve optional preferences once with `python <ccf-common>/scripts/preferences.py resolve`, adding `--project <established-root>` when known. Reuse the compact result at handoffs. Missing files mean defaults with no write or question. Read [preferences.md](references/preferences.md) only for a relevant trigger, configuration change, resolver error, or unavailable Python. Preferences govern optional enhancements and marked draft modes, not preflights, accuracy, requested scope, model selection, or host permissions.

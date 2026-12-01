@@ -20,6 +20,8 @@ Assess manuscript claims, support and writing without rewriting. A concept-only 
 
 Before file work follow [artifact-contracts.md](../ccf-common/references/artifact-contracts.md): reuse canonical paths and one stable task directory, default `ccfa-workfiles/<purpose>/<artifact-id>/`, preserve inputs, update in place, and check UTF-8/Chinese text. A bounded internal check returns findings to its integrating owner without another full report.
 
+When `am-thesis` is active, apply Common's [degree-thesis review profile](../ccf-common/references/domain-profiles/am-thesis.md). Use located thesis/engineering findings and verified school requirements; do not impose conference acceptance scores or a top-conference novelty threshold on each chapter. This profile overrides incompatible generic score/report defaults for the thesis task.
+
 ## Review Modes And References
 
 | Mode | Assessment and relevant guidance |

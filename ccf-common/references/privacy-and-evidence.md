@@ -41,7 +41,7 @@ Public demonstrations and releases must not reuse private reference data or text
 
 ## Literature Source Policy
 
-- By default, `ccf-literature-searcher` excludes MDPI sources from discovery and recommendations. Honor explicit current user instructions to inspect or use a named source without asking for the same authorization again; this exception does not extend to unrelated recommendations. Continue to assess its actual content and source status.
+- For an active `am-thesis` profile, use its project-scoped content-based source policy instead of blanket publisher exclusions. Otherwise, by default, `ccf-literature-searcher` excludes MDPI sources from discovery and recommendations. Honor explicit current user instructions to inspect or use a named source without asking for the same authorization again; this exception does not extend to unrelated recommendations. Continue to assess its actual content and source status.
 - Use original papers and official proceedings, project, benchmark, dataset, or venue documents for scientific claims and rules. Distinguish preprints, accepted versions, later revisions, and official policy; a hosting platform alone does not establish peer review or applicability.
 - Use DBLP, Semantic Scholar, OpenAlex, Crossref, and other discovery indexes for identity, metadata, and retrieval. Verify a scientific assertion in the actual paper or relevant primary artifact, not merely its landing page, citation count, search snippet, or an exemplar card. Reuse a previously inspected passage when its version and context still apply.
 - Do not treat citation count alone as quality. Use venue fit, source credibility, insight, completeness, and evidence alignment.

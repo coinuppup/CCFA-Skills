@@ -58,3 +58,7 @@ Next CCFA owner:
 ## Check Scope
 
 Follow `../ccf-common/references/handoff-modes.md` and `../ccf-common/references/task-modes.md`. Run checks relevant to the requested mode and actual artifacts. Distinguish pass, fail, not applicable, and not verified; missing tools do not imply passing or failure. Record the official rule URL and the date checked. Reuse the project build configuration and place generated logs/previews in the established or shared task build directory. Update the canonical readiness report in place and distinguish old PDFs from successful current builds. Recheck only affected build surfaces after a fix. Underfilling a page budget alone is not a venue violation. Do not upload or submit files merely because a readiness check was requested.
+
+## Degree-Thesis Scope
+
+For `am-thesis` degree-thesis checks, use Common's [domain profile](../ccf-common/references/domain-profiles/am-thesis.md) and the supplied school template/year. Venue-specific conference checkers are inapplicable unless the actual deliverable is a submission to that venue. Do not claim school compliance without the relevant requirements.

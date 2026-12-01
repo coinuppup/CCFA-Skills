@@ -43,7 +43,7 @@ Link final claims to the inspected source and preserve its version/status. A pag
 
 Exclude:
 
-- MDPI domains, journals, proceedings, PDFs, and special issues.
+- Outside the active `am-thesis` profile, MDPI domains, journals, proceedings, PDFs, and special issues. For `am-thesis`, follow Common's [domain profile](../../ccf-common/references/domain-profiles/am-thesis.md) and the project source policy; assess original content rather than excluding a whole publisher.
 - Predatory or low-signal venues with no clear review standard.
 - Untraceable PDFs without title, authors, venue, or stable link.
 - Substantive claims or quality scores based only on search snippets. An identifiable, relevant paper may remain an unverified retrieval lead while the missing primary source is named.
